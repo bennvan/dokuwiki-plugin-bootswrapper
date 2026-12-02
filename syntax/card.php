@@ -117,13 +117,13 @@ class syntax_plugin_bootswrapper_card extends syntax_plugin_bootswrapper_bootstr
 
         unset($attributes['thumbnail']);
         $checked = parent::checkAttributes($attributes, $handler);
-        [$id, $size] = array_pad(explode('?', substr($thumbnail, 5), 2), 2, '');
+        [$id, $size, $color] = $this->parseIconOptions(substr($thumbnail, 5));
         if ($id !== '') {
             $checked['thumbnail'] = [
                 'type' => 'icon',
                 'src' => $id,
-                'size' => filter_var($size, FILTER_VALIDATE_INT,
-                    ['options' => ['min_range' => 1, 'max_range' => 512]]) ?: 64,
+                'size' => $size ?? 64,
+                'color' => $color,
             ];
         }
         return $checked;
@@ -284,7 +284,7 @@ class syntax_plugin_bootswrapper_card extends syntax_plugin_bootswrapper_bootstr
                 if ($thumbnail['type'] === 'icon') {
                     $markup .= '<div class="card-thumbnail card-thumbnail-icon">'
                         . $this->renderIcon($thumbnail['src'], $renderer, '', $thumbnail['size'] . 'px',
-                            $color, $this->getPdfContextColor($type)) . '</div>';
+                            ($thumbnail['color'] ?? '') ?: $color, $this->getPdfContextColor($type)) . '</div>';
                 } else {
                     list($url, $exists) = $this->resolveMediaUrl($thumbnail, $renderer);
                     $markup .= '<span class="card-thumbnail"><img src="'.$url.'" class="media" alt="" '.$this->buildAttributes($thumbnail_attributes).' ></span>';

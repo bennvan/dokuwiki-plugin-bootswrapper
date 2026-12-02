@@ -72,9 +72,8 @@ class syntax_plugin_bootswrapper_callout extends syntax_plugin_bootswrapper_boot
             $background = (isset($attributes['background']) ? $attributes['background'] : '');
 
             // Match the Icons plugin's ?pixel-size shorthand, including true?64.
-            [$icon, $requested_size] = array_pad(explode('?', $icon, 2), 2, '');
-            $icon_size = filter_var($requested_size, FILTER_VALIDATE_INT,
-                ['options' => ['min_range' => 1, 'max_range' => 512]]) ?: 32;
+            [$icon, $requested_size, $icon_color] = $this->parseIconOptions($icon);
+            $icon_size = $requested_size ?? 32;
 
             $icon_class       = '';
             $text_color       = '';
@@ -157,7 +156,7 @@ class syntax_plugin_bootswrapper_callout extends syntax_plugin_bootswrapper_boot
 
 
             if ($icon && $icon_class) {
-                $icon_markup = $this->renderIcon($icon_class, $renderer, 'bs-callout-icon', $icon_size . 'px', $color,
+                $icon_markup = $this->renderIcon($icon_class, $renderer, 'bs-callout-icon', $icon_size . 'px', $icon_color ?: $color,
                     $this->getPdfContextColor($type));
                 $icon_style = $body_style = '';
                 if ($renderer instanceof renderer_plugin_dw2pdf) {

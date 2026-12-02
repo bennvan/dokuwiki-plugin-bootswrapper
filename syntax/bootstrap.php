@@ -454,9 +454,31 @@ class syntax_plugin_bootswrapper_bootstrap extends dokuwiki\Extension\SyntaxPlug
         return array($url, $exists);
     }
 
+    /** Shared icon options: ?64&color=#005387 (size and colour are optional). */
+    protected function parseIconOptions($icon)
+    {
+        [$id, $query] = array_pad(explode('?', $icon, 2), 2, '');
+        $flags = explode('&', $query);
+        $size = filter_var($flags[0], FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1, 'max_range' => 512]]) ?: null;
+        $color = '';
+        foreach ($flags as $flag) {
+            if (strpos($flag, 'color=') !== 0) continue;
+            $value = substr($flag, 6);
+            // Accept hex and named colours, never arbitrary CSS declarations.
+            if (preg_match('/\A(?:#[0-9a-f]{3}(?:[0-9a-f]{3})?|[a-z]+)\z/i', $value)) {
+                $color = $value;
+            }
+        }
+        return [$id, $size, $color];
+    }
+
     /** One icon path for browser placeholders and DW2PDF's local SVG images. */
     protected function renderIcon($id, Doku_Renderer $renderer, $class = '', $size = '1em', $color = '', $pdfColor = '#000000')
     {
+        [$id, $requestedSize, $requestedColor] = $this->parseIconOptions($id);
+        if ($requestedSize !== null) $size = $requestedSize . 'px';
+        if ($requestedColor !== '') $color = $requestedColor;
         $display = $class === 'bs-callout-icon' ? 'block' : 'inline-block';
         $style = 'display:' . $display . ';width:' . $size . ';height:' . $size . ';vertical-align:-0.125em';
         if ($color) $style .= ';color:' . $color;

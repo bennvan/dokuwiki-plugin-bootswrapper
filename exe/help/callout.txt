@@ -177,6 +177,7 @@ Hearing protection must be worn.
 </callout>
 
 <callout type="warning" icon="true?64">A larger contextual icon.</callout>
+<callout title="Cleaning" icon="fa:broom?64&color=#005387">A custom icon colour.</callout>
 </code>
 
 ===== Custom colors =====

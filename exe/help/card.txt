@@ -27,6 +27,9 @@ Body content
 
 Use the Icons plugin's ''icon>'' prefix followed by the icon identifier. The optional size is in pixels and defaults to 64.
 
+Add ''&color=#005387'' to colour only the icon, for example ''thumbnail="icon>fa:broom?64&color=#005387"''.
+Three- or six-digit hex colours and colour names are supported in browser and PDF output. Multicolour icons retain their built-in colours.
+
 <code html>
 <card thumbnail="icon>iso7010:m003?64" no-body="true" no-border="true">
 <card-body>
