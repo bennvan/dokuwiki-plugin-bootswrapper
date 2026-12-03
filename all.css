@@ -948,6 +948,14 @@ span.bs-wrap-button a.btn {
   margin: 5px;
 }
 
+/* Reserve the same box before and after Iconify replaces the Font Awesome icon. */
+.bs-wrap-pagenav > .btn > .fa {
+  display: inline-block;
+  flex: 0 0 1.28571429em;
+  width: 1.28571429em;
+  height: 1em;
+}
+
 
 .bs-wrap-pagenav .prev {
    margin-right: 50px;
